@@ -1,0 +1,35 @@
+1. Build Docker Image
+---------------------------------
+docker build -t ecom-image .
+
+
+2. Run Container
+---------------------------------
+a) Run in Foreground (View Logs)
+docker run --rm -it -p 3000:3000 ecom-image
+
+b) Run in Detached Mode (Background)
+docker run -d --name ecom -p 3000:3000 ecom-image
+
+
+3. Check Running Containers
+---------------------------------
+docker ps
+
+
+4. Stop and Remove Container
+---------------------------------
+a) If container name is "ecom":
+docker stop ecom
+docker rm ecom
+
+(Or in one line)
+docker stop ecom && docker rm ecom
+
+b) If using container ID:
+docker stop f3e39dc5b9b0
+
+
+5. Check Docker Version
+---------------------------------
+docker --version
